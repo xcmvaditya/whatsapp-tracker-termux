@@ -20,6 +20,11 @@ pkg update -y && pkg upgrade -y
 pkg install git python python-pip file unzip -y
 ```
 
+### 2a. Image/Pillow build dependencies (zaroori — warna neonize install fail hoga)
+```bash
+pkg install libjpeg-turbo libwebp libpng freetype clang -y
+```
+
 ### 3. Storage permission do (Downloads access ke liye, agar chahiye)
 ```bash
 termux-setup-storage
@@ -47,6 +52,13 @@ Ye dikhna chahiye: `whatsapp_tracker.py`, `setup_termux.sh`, `README.txt`
 ```bash
 bash setup_termux.sh
 ```
+
+> Agar setup script ke dauraan **"neonize" ya "Pillow" build error** aaye (jaise `jpeg header not found`), to manually ye chalao aur phir setup script dubara run karo:
+> ```bash
+> pkg install libjpeg-turbo libwebp libpng freetype clang -y
+> pip install --upgrade pip
+> pip install neonize --break-system-packages
+> ```
 
 ---
 
@@ -93,6 +105,39 @@ Device link hone ke baad menu se `2` daalo. Messages terminal mein live aane lag
 💬 Chat    : Private chat
 📝 Message : Kal milte hain yaar
 ──────────────────────────────────────
+```
+
+Wapas menu par jaane ke liye `Ctrl+C` dabao.
+
+---
+
+## 🚪 [3] Exit
+
+Tool ko safely band karta hai.
+
+---
+
+## ℹ️ Notes
+
+- Session save hoti hai (`wa_session.db` file) — dubara code nahi maangega
+- Media messages `[IMAGE]`, `[VIDEO]`, `[AUDIO]` etc. ke tag ke saath dikhenge
+- Agar `neonize` install error de (jaise `RequiredDependencyException` ya `jpeg header not found`), to ye chalao:
+  ```bash
+  pkg install libjpeg-turbo libwebp libpng freetype clang -y
+  pip install --upgrade pip
+  pip install neonize --break-system-packages
+  ```
+- Agar phir bhi `No module named 'neonize'` error aaye tool chalane par, matlab install poora nahi hua tha — upar wale 3 commands dubara chalao, phir `python whatsapp_tracker.py` try karo
+
+---
+
+## 🔁 Dubara Chalane Ke Liye (Agli Baar)
+
+Termux band karke phir se khole ho to sirf ye chalao:
+
+```bash
+cd ~/whatsapp-tracker-termux/whatsapp_tracker
+python whatsapp_tracker.py
 ```
 
 Wapas menu par jaane ke liye `Ctrl+C` dabao.
